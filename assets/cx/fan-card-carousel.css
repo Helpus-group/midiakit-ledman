@@ -1,0 +1,22 @@
+/* Fan Card Carousel · cx-fan */
+.cx-fan { --cx-fan-h: 440px; --cx-fan-raio: 28px; --cx-fan-cor: var(--acento); display: grid; gap: 26px; justify-items: center; padding: 12px 0; overflow: hidden; }
+.cx-fan-topo { margin: 0; font: 600 13px/1 var(--fonte-texto); letter-spacing: .26em; text-transform: uppercase; color: var(--cx-fan-cor); }
+.cx-fan-palco { position: relative; width: 100%; height: calc(min(var(--cx-fan-h), 110vw) + 70px); display: grid; justify-items: center; cursor: grab; outline: none; user-select: none; }
+.cx-fan-palco:focus-visible { outline: 2px solid var(--acento); outline-offset: 6px; border-radius: 12px; }
+.cx-fan-palco.is-arrastando { cursor: grabbing; }
+.cx-fan-card { position: absolute; top: 0; height: min(var(--cx-fan-h), 110vw); aspect-ratio: 3 / 4; border-radius: var(--cx-fan-raio); overflow: hidden; transform-origin: 50% 100%;
+  background: var(--fundo-2); color: #fff; text-decoration: none; box-shadow: 0 30px 60px -28px rgb(0 0 0 / .65); transition: opacity .4s, filter .5s; }
+.cx-fan-card:not(.is-ativo) { filter: brightness(.66) saturate(.85); cursor: pointer; }
+.cx-fan-card img, .cx-fan-card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cx-fan-txt { position: absolute; inset: auto 0 0; padding: 70px 24px 24px; background: linear-gradient(transparent, rgb(0 0 0 / .78)); display: grid; gap: 6px; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s var(--ease); }
+.cx-fan-card.is-ativo .cx-fan-txt { opacity: 1; transform: none; }
+.cx-fan-txt strong { font: 700 clamp(20px, 2.2vw, 28px)/1.1 var(--fonte-titulo); letter-spacing: -.01em; }
+.cx-fan-txt span { font-size: 14px; opacity: .82; }
+.cx-fan-setas { display: flex; gap: 10px; justify-content: center; }
+.cx-fan-setas button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo-2) 80%, transparent); color: var(--texto); display: grid; place-items: center; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); backdrop-filter: blur(8px); }
+.cx-fan-setas button:hover { background: var(--acento); color: var(--acento-texto); border-color: transparent; }
+.cx-fan-setas button:active { transform: scale(.92); }
+.cx-fan-setas svg { width: 20px; height: 20px; }
+.cx-fan-pontos { display: flex; gap: 8px; justify-content: center; }
+.cx-fan-pontos button { width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0; background: var(--linha); cursor: pointer; transition: width .4s var(--ease), background .3s; }
+.cx-fan-pontos button.is-ativo { width: 26px; background: var(--acento); }
